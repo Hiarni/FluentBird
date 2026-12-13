@@ -222,6 +222,12 @@
 	background-repeat: no-repeat !important;
 	background-size: 16px 16px !important;
 	background-position: center !important;
+	/* the folder colour shows through the icon's semi-transparent parts */
+	mask-image: url("Icons/drafts.svg") !important;
+	mask-repeat: no-repeat !important;
+	mask-size: 16px 16px !important;
+	mask-position: center !important;
+	background-color: var(--folder-color-draft) !important;
 }
 
 #folderTree li[data-folder-type="sent"] > .container > .icon {
@@ -229,6 +235,11 @@
 	background-repeat: no-repeat !important;
 	background-size: 16px 16px !important;
 	background-position: center !important;
+	mask-image: url("Icons/sent.svg") !important;
+	mask-repeat: no-repeat !important;
+	mask-size: 16px 16px !important;
+	mask-position: center !important;
+	background-color: var(--folder-color-sent) !important;
 }
 
 #folderTree li[data-folder-type="junk"] > .container > .icon {
@@ -359,28 +370,7 @@ ol[role="tree"] .container .twisty {
 	background-color: #e1e1e1 !important;
 }
 
-/* FIX FOR ICON CLASHES IN NAVIGATOR */
-
-#folderTree li[data-folder-type="sent"] > .container > .icon {
-    / content: radial-gradient; /
-    --icon-color: #FFFFFF00 !important;
-}
-#folderTree li[data-folder-type="drafts"] > .container > .icon {
-    / content: var(--icon-draft); /
-    --icon-color: #FFFFFF00 !important;
-}
-#folderTree li[data-folder-type="inbox"] > .container > .icon {
-    / content: var(--icon-inbox); /
-    --icon-color: #FFFFFF00 !important;
-}
-#folderTree li[data-folder-type="trash"] > .container > .icon {
-    / content: var(--icon-trash); */
-    --icon-color: #FFFFFF00 !important;
-}
-#folderTree li[data-folder-type="junk"] > .container > .icon {
-    content: var(--icon-spam);
-    --icon-color: #FFFFFF00 !important;
-}
+/* Hide Thunderbird's own folder icon; the rules above draw it via mask/background */
 #folderTree li .icon {
     content: none !important;
     display: block !important;
@@ -526,18 +516,9 @@ tr.card-layout.children span.subject {
 	border: 1px solid #bfbfbf !important;
 }
 
-&.selected.current {
-	--tree-card-background: #e1e1e1;
-}
-
 /* Selected table-layout row colour */
 tr.table-layout.selected.current {
 	color: #45a0ef !important;
-}
-
-/* Twisty button position fix */
-.button.button-flat.button-reset.twisty.thread-card-button {
-	margin-top: -38px !important;
 }
 
 .thread-card-icon-info {
@@ -575,11 +556,7 @@ tree-view[data-show-grouped-by-sort="true"] .card-layout.children *:hover {
 }
 
 /* Group header row (e.g. "Today", "Yesterday") — fix missing/misplaced
-   twisty and vertical centering.
-   The "Twisty button position fix" rule above only matches buttons that
-   carry a .button-reset class, which current Thunderbird card twisties
-   don't have — so it silently never applied here. Rather than guess at
-   another magic offset, this rebuilds the header row as a single
+   twisty and vertical centering. This rebuilds the header row as a single
    flex-centered line so the twisty and label sit correctly at any row
    height (compact or cozy). */
 tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dummy"] td {
@@ -840,82 +817,57 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 }
 
 /* Custom masked icons for each header action button */
+/* Custom masked icons for each header action button: shared setup */
 #hdrReplyButton .toolbarbutton-icon,
-#hdrReplyToSenderButton .toolbarbutton-icon {
+#hdrReplyToSenderButton .toolbarbutton-icon,
+#hdrReplyAllButton .toolbarbutton-icon,
+#hdrReplyListButton .toolbarbutton-icon,
+#hdrForwardButton .toolbarbutton-icon,
+#hdrArchiveButton .toolbarbutton-icon,
+#hdrJunkButton .toolbarbutton-icon,
+#hdrTrashButton .toolbarbutton-icon {
 	list-style-image: none !important;
-	mask-image: url("Icons/reply.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
-	background-color: #b566bf !important;
 	width: 16px !important;
 	height: 16px !important;
+}
+
+#hdrReplyButton .toolbarbutton-icon,
+#hdrReplyToSenderButton .toolbarbutton-icon {
+	mask-image: url("Icons/reply.svg") !important;
+	background-color: #b566bf !important;
 }
 
 #hdrReplyAllButton .toolbarbutton-icon {
-	list-style-image: none !important;
 	mask-image: url("Icons/reply-all.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #b566bf !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 #hdrReplyListButton .toolbarbutton-icon {
-	list-style-image: none !important;
 	mask-image: url("Icons/list-reply.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #1e8bcd !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 #hdrForwardButton .toolbarbutton-icon {
-	list-style-image: none !important;
 	mask-image: url("Icons/forward.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #1e8bcd !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 #hdrArchiveButton .toolbarbutton-icon {
-	list-style-image: none !important;
 	mask-image: url("Icons/archive.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #8785a3 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 #hdrJunkButton .toolbarbutton-icon {
-	list-style-image: none !important;
 	mask-image: url("Icons/junk.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #e16060 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 #hdrTrashButton .toolbarbutton-icon {
-	list-style-image: none !important;
 	mask-image: url("Icons/trash.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #8785a3 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 
@@ -957,152 +909,73 @@ global-search-bar {
 
 /* Each rule replaces a Thunderbird default tab icon with a custom masked SVG */
 
-.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/inbox.svg"] {
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/inbox.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/folder.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/spam.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/trash.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/address-book.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/tasks.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/calendar.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/chat.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/settings.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/mail-secure.svg"],
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/account-settings.svg"],
+.tab-icon-image[src*="chrome://mozapps/skin/extensions/extension.svg"] {
 	content: none !important;
-	mask-image: url("Icons/inbox.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
 	background-color: #525b65 !important;
 	width: 16px !important;
 	height: 16px !important;
+}
+
+.tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/inbox.svg"] {
+	mask-image: url("Icons/inbox.svg") !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/folder.svg"] {
-	content: none !important;
 	mask-image: url("Icons/folder.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
-}
-
-#folderTree li[data-folder-type="drafts"] > .container > .icon {
-    mask-image: url("Icons/drafts.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: var(--folder-color-draft) !important;
-}
-
-#folderTree li[data-folder-type="sent"] > .container > .icon {
-    mask-image: url("Icons/sent.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: var(--folder-color-sent) !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/spam.svg"] {
-	content: none !important;
 	mask-image: url("Icons/junk.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/trash.svg"] {
-	content: none !important;
 	mask-image: url("Icons/trash.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/address-book.svg"] {
-	content: none !important;
 	mask-image: url("Icons/contact.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/tasks.svg"] {
-	content: none !important;
 	mask-image: url("Icons/tasks.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/calendar.svg"] {
-	content: none !important;
 	mask-image: url("Icons/calendar.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/chat.svg"] {
-	content: none !important;
 	mask-image: url("Icons/chat.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/settings.svg"] {
-	content: none !important;
 	mask-image: url("Icons/settings-tab.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/mail-secure.svg"] {
-	content: none !important;
 	mask-image: url("Icons/mail.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/account-settings.svg"] {
-	content: none !important;
 	mask-image: url("Icons/person-tab.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 .tab-icon-image[src*="chrome://mozapps/skin/extensions/extension.svg"] {
-	content: none !important;
 	mask-image: url("Icons/extention.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #525b65 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 
@@ -1208,7 +1081,8 @@ global-search-bar {
 		background-image: url("Icons/filter-dark.svg") !important;
 	}
 
-	#threadPaneDisplayButton {
+	#threadPaneDisplayButton,
+	#displayButton {
 		background-image: url("Icons/list-dark.svg") !important;
 	}
 }

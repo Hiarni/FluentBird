@@ -1,1 +1,5 @@
-/* CUSTOM CSS - PLACE YOUR CUSTOM OVERRIDES BELOW */
+/* CUSTOM CSS - PLACE YOUR CUSTOM OVERRIDES BELOW
+   This file is loaded BEFORE the theme, so a rule here only wins if it is
+   more specific and uses !important. Easiest way: copy the theme's selector,
+   put ":root " in front of it and add !important, e.g.
+   :root .thread-card-subject-container { color: red !important; } */
