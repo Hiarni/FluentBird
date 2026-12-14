@@ -1,97 +1,68 @@
+<div align="center">
+
+<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="18" alt="DE"> <b>Deutsch</b> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="18" alt="GB"> <a href="README.en.md">English</a>
+
+<img src="Icons/mail-col.svg" width="112" alt="FluentBird">
+
 # FluentBird
 
-<p align="center">
-  <picture>
-    <source srcset="https://www.dannyking.co.uk/github/fluentbird-logo%20dark.png?cb=1" media="(prefers-color-scheme: dark)">
-    <source srcset="https://www.dannyking.co.uk/github/fluentbird-logo.png?cb=1" media="(prefers-color-scheme: light)">
-    <img src="https://www.dannyking.co.uk/github/fluentbird-logo.png" alt="FluentBird Logo" style="width:50%;">
-  </picture>
-</p>
+**Thunderbird im Look von Windows 11: Fluent Design und Mica-Transparenz.**
 
-FluentBird is a userChrome.css theme for Mozilla Thunderbird, that implemenets Windows 11 Fluent Design and Mica transparency materials.
+Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Tabs · Karten-Ansicht mit Ungelesen-Markierung · eigene Anpassungen in `custom.css`
 
-Created by Danny King - www.dannyking.co.uk
+[Download](../../releases/latest) · [Einrichten](#einrichten) · [Anpassen](#anpassen) · [Grenzen](#grenzen) · [Änderungen](CHANGELOG.md)
 
-Released under the MIT License
+<sub>Thunderbird 128 oder neuer · am schönsten unter Windows 11 (Mica) · reines CSS über <code>userChrome.css</code>, keine Erweiterung</sub>
 
-<p align="center">
-  <img src="https://www.dannyking.co.uk/github/fluentbird-preview.png" alt="FluentBird Screenshot" style="width:90%;">
-</p>
+</div>
 
----------------------------------------------------------------
+![FluentBird im hellen Design](docs/screenshots/hell.png)
 
-Features
---------
-- Implements Fluent Design styling in Thunderbird
-- Supports both dark and light modes (system theme)
-- Enhances and highlights Mica transparency on Windows 11 systems
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/dunkel.png" alt="FluentBird im dunklen Design"><br><b>Dunkel</b><br><sub>folgt dem Windows-Design von selbst</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/ordner.png" alt="Ordnerliste und Karten"><br><b>Ordner und Karten</b><br><sub>Fluent-Icons für jeden Ordnertyp, Ungelesenes mit Akzentstrich</sub></td>
+</tr>
+</table>
 
-There may be some bugs and issues, specifically when using operating systems other than Windows 11. 
-If reporting an issue, please use the report templates, including the OS and version you're using, the version of Thunderbird, and any specific settings related to the bug. 
-Thanks!
+## Einrichten
 
-1.2.0 Release Notes
---------
-- Fixed: removed the stray line between adjacent collapsed group headers (e.g. "Today" and "Past 7 days")
-- Fixed: extra padding no longer appears under the next group after collapsing one
-- Fixed: the group header card no longer grows taller than its 30px band and gets overlaid by other rows
-- Fixed: group headers are excluded from the "subject indent for rows with replies" rule, so a recycled row can no longer indent a header label
-- Fixed: unread senders names now appear bold on the mail card
-- Added: unread messages have a light blue background that persists across restarts and folder changes and clears when the message is read
-- Added: unread messages have a new left accent color
+1. Aus den [Releases](../../releases/latest) **`FluentBird-v….zip`** laden.
+2. In Thunderbird *Einstellungen › Allgemein › Konfiguration bearbeiten…* (ganz unten) öffnen und setzen:
+   - `toolkit.legacyUserProfileCustomizations.stylesheets` auf `true` (ohne das liest Thunderbird das Theme nicht)
+   - `widget.windows.mica` auf `true` und `widget.windows.mica.popups` auf `2` (Mica-Hintergrund, nur Windows 11)
+3. Unter *Extras › Add-ons und Themes › Themes* das **System-Theme (automatisch)** aktivieren, kein helles, dunkles oder anderes Theme.
+4. *Hilfe › Informationen zur Fehlerbehebung › Profilordner › Ordner öffnen*. Darin den Ordner **`chrome`** anlegen,
+   falls es ihn noch nicht gibt, und den Inhalt der ZIP hineinentpacken (`userChrome.css`, `custom.css`, `Icons`, `Titlebar_Icons`).
+5. Thunderbird neu starten.
 
-Credits
---------
-FluentBird uses Fluent Design icons provided by Microsoft, licensed under the MIT License. 
-Copyright (c) Microsoft Corporation.
+**Update:** neue ZIP in den `chrome`-Ordner entpacken und Dateien ersetzen. Deine `custom.css` vorher sichern, sonst
+überschreibt die ZIP sie mit der leeren Vorlage.
 
+## Anpassen
 
----------------------------------------------------------------
+Eigene Regeln gehören in `custom.css` im selben Ordner. Die Datei wird *vor* dem Theme geladen, darum gewinnt eine Regel
+dort nur mit `!important` und einem genaueren Selektor. Am einfachsten den Selektor aus `userChrome.css` kopieren und
+`:root ` davorsetzen:
 
-Setup Instructions
-------------------
+```css
+:root .thread-card-subject-container { color: red !important; }
+```
 
-1. Enable userChrome.css
-   - Open Thunderbird  
-   - Go to **Settings** > **General**  
-   - Click **Config Editor…** under **Advanced**  
-   - Search for `toolkit.legacyUserProfileCustomizations.stylesheets`  
-   - Set it to `true`  
-   - Restart Thunderbird
+Eigene Ordnerfarben aus den Ordner-Eigenschaften von Thunderbird gelten für jeden Ordner und gehen den Theme-Farben vor.
 
-2. Enable the Mica flags in Thunderbird’s (Firefox-based) advanced configuration:  
-   - Open Thunderbird  
-   - Go to **Settings** > **General**  
-   - Scroll down and click **Config Editor…** under **Advanced**  
-   - In the search bar, type `widget.windows.mica` and set it to `true`  
-   - Search for `widget.windows.mica.popups` and set it to `2`
+## Grenzen
 
-3. Make sure no other theme is selected in Thunderbird settings.
-   *Do not* select Light, Dark, or any theme from the Thunderbird extension store.
-   The theme must be set to "System Theme" or simply unselected.
+- Mica gibt es nur unter Windows 11. Auf macOS und Linux sollte das Theme laufen, ist dort aber nicht getestet.
+- Teile von Thunderbird liegen in einem „Shadow DOM“, an das `userChrome.css` nicht herankommt. Der Mail-Bereich und der
+  Fensterrahmen sind voll gestaltet, Adressbuch, Kalender, Aufgaben und Chat nur teilweise.
+- Das Fenster zum Schreiben und Antworten, andere Pop-up-Fenster und die Einstellungen lassen sich nicht gestalten.
+- Fehler bitte über die [Issue-Vorlagen](../../issues/new/choose) melden, mit Betriebssystem, Thunderbird-Version und den
+  passenden Einstellungen (z. B. Karten-Ansicht und Dichte).
 
-4. Copy the included files to the `chrome` folder in your Thunderbird profile directory:
-   - Click on Help > Troubleshooting information
-   - Scroll down to "Profile Folder" under "Application Basics" and click "Open Folder"
-   - Create a new folder named `chrome` inside your profile folder, if it does not already exist
-   - Place the userChrome.css file and all folders into the 'chrome' directory
-   
-5. Restart Thunderbird.
+## Lizenz und Rechtliches
 
----------------------------------------------------------------
-
-Known Issues
-------------
-- Untested on Mac and Linux (should work, but without Mica).
-- Report issues via the GitHub repository.
-
-Also, note that some areas of ThunderBird are rendered outside of the influence of userChrome.css in a "Shadow DOM" - as such, it is not possible to fully theme all elements of Thunderbird.
-
-- The mail section is fully themed, as is the general window chrome. The Contacts, Calendar, Tasks and Chat functions have limited themeing in some areas.
-- It isn't possible to style the new message / reply message window, or any other pop-up windows.
-- As they are entirely contained within a Shadow DOM, it is also not possible to theme the settings areas.
-
----------------------------------------------------------------
-
-Questions?  
-Check the GitHub repo or open an issue there. Enjoy!
+- [MIT-Lizenz](LICENSE) © 2025 Danny King ([dannyking.co.uk](https://www.dannyking.co.uk)), der FluentBird geschaffen hat. Weiterentwicklung ab 1.3.0 von Hiarni.
+- Die Fluent-Icons stammen von Microsoft (MIT-Lizenz, © Microsoft Corporation).
+- Bereitgestellt ohne Gewähr. Thunderbird ist eine Marke der Mozilla Foundation, Windows eine Marke von Microsoft.
+  FluentBird steht mit keinem der beiden in Verbindung.

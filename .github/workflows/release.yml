@@ -1,0 +1,52 @@
+name: Release
+
+# A push to main whose userChrome.css header names a version without a tag yet becomes a release:
+# tag v<version>, FluentBird-v<version>.zip (theme files to unpack into the profile's chrome folder),
+# notes from CHANGELOG.md / CHANGELOG.en.md.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'README*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -m1 -oP 'v\K[0-9]+\.[0-9]+\.[0-9]+(?= RELEASE)' userChrome.css)
+          [ -n "$VERSION" ] || { echo "no version in the userChrome.css header"; exit 1; }
+          tag="v$VERSION"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "::notice::$tag exists already - no new release. For a release, raise the version in the userChrome.css header."
+            exit 0
+          fi
+          section() { awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{on=0} on' "$1"; }
+          [ "$(section CHANGELOG.md | grep -c '^- ')" = "$(section CHANGELOG.en.md | grep -c '^- ')" ] || { echo "DE/EN main points differ"; exit 1; }
+          [ "$(section CHANGELOG.md | grep -c '^| <')" = "$(section CHANGELOG.en.md | grep -c '^| <')" ] || { echo "DE/EN fix rows differ"; exit 1; }
+          flag=https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg
+          {
+            echo "## <img src=\"$flag/1f1e9-1f1ea.svg\" width=\"18\" alt=\"DE\"> Deutsch"
+            section CHANGELOG.md
+            echo
+            echo "## <img src=\"$flag/1f1ec-1f1e7.svg\" width=\"18\" alt=\"GB\"> English"
+            section CHANGELOG.en.md
+          } | sed "s#src=\"docs/badges/#src=\"https://github.com/$GITHUB_REPOSITORY/raw/main/docs/badges/#" > notes.md
+          grep -q '^- ' notes.md || { echo "no changelog entry for $VERSION"; exit 1; }
+          zip -rq "FluentBird-v$VERSION.zip" userChrome.css custom.css Icons Titlebar_Icons LICENSE
+          gh release create "$tag" "FluentBird-v$VERSION.zip" --title "FluentBird v$VERSION" --notes-file notes.md --target "$GITHUB_SHA" --latest
