@@ -2,7 +2,7 @@
 
 <p align="center">
   <picture>
-    <source srcset="https://www.dannyking.co.uk/github/fluentbird-logo dark.png?cb=1" media="(prefers-color-scheme: dark)">
+    <source srcset="https://www.dannyking.co.uk/github/fluentbird-logo%20dark.png?cb=1" media="(prefers-color-scheme: dark)">
     <source srcset="https://www.dannyking.co.uk/github/fluentbird-logo.png?cb=1" media="(prefers-color-scheme: light)">
     <img src="https://www.dannyking.co.uk/github/fluentbird-logo.png" alt="FluentBird Logo" style="width:50%;">
   </picture>

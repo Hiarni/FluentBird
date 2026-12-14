@@ -121,58 +121,52 @@
 	display: none !important;
 }
 
-#mailButton {
-	background-image: url("Icons/mail-col.svg") !important;
+/* Shared setup for the spaces toolbar icons; each button sets its own image below */
+#mailButton,
+#addressBookButton,
+#calendarButton,
+#tasksButton,
+#chatButton,
+#settingsButton,
+#folderPaneGetMessages {
 	background-repeat: no-repeat !important;
 	background-size: 20px 20px !important;
 	background-position: center !important;
 	width: 30px !important;
+}
+
+#mailButton,
+#addressBookButton,
+#calendarButton,
+#tasksButton,
+#chatButton,
+#settingsButton {
 	filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3)) !important;
+}
+
+#mailButton {
+	background-image: url("Icons/mail-col.svg") !important;
 }
 
 #addressBookButton {
 	background-image: url("Icons/contact-col.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 20px 20px !important;
-	background-position: center !important;
-	width: 30px !important;
-	filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3)) !important;
 }
 
 #calendarButton {
 	background-image: url("Icons/calendar-col.svg") !important;
-	background-repeat: no-repeat !important;
 	background-size: 16px 16px !important;
-	background-position: center !important;
-	width: 30px !important;
-	filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3)) !important;
 }
 
 #tasksButton {
 	background-image: url("Icons/tasks-col.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 20px 20px !important;
-	background-position: center !important;
-	width: 30px !important;
-	filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3)) !important;
 }
 
 #chatButton {
 	background-image: url("Icons/chat-col.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 20px 20px !important;
-	background-position: center !important;
-	width: 30px !important;
-	filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3)) !important;
 }
 
 #settingsButton {
 	background-image: url("Icons/settings.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 20px 20px !important;
-	background-position: center !important;
-	width: 30px !important;
-	filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3)) !important;
 }
 
 /* Hide settings button label text */
@@ -183,10 +177,6 @@
 
 #folderPaneGetMessages {
 	background-image: url("Icons/sync.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 20px 20px !important;
-	background-position: center !important;
-	width: 30px !important;
 }
 
 
@@ -204,17 +194,16 @@
 	margin-top: 10px !important;
 }
 
-/* Folder icon overrides */
-#folderTree li[data-folder-type="inbox"] > .container > .icon {
-    content: none !important;
-    mask-image: url("Icons/inbox.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: #5aa4ef !important;
+/* Folder icon overrides: shared mask setup, each rule below sets its own icon and colour */
+#folderTree li > .container > .icon {
+	mask-repeat: no-repeat !important;
+	mask-size: 16px 16px !important;
+	mask-position: center !important;
 }
-#folderTree li[data-folder-type="inbox"] > .container > .icon[style*="--icon-color"] {
-    background-color: var(--icon-color) !important;
+
+#folderTree li[data-folder-type="inbox"] > .container > .icon {
+	mask-image: url("Icons/inbox.svg") !important;
+	background-color: #5aa4ef !important;
 }
 
 #folderTree li[data-folder-type="drafts"] > .container > .icon {
@@ -224,9 +213,6 @@
 	background-position: center !important;
 	/* the folder colour shows through the icon's semi-transparent parts */
 	mask-image: url("Icons/drafts.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: var(--folder-color-draft) !important;
 }
 
@@ -236,91 +222,58 @@
 	background-size: 16px 16px !important;
 	background-position: center !important;
 	mask-image: url("Icons/sent.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: var(--folder-color-sent) !important;
 }
 
 #folderTree li[data-folder-type="junk"] > .container > .icon {
 	mask-image: url("Icons/junk.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #df4646 !important;
 }
 
 #folderTree li[data-folder-type="trash"] > .container > .icon {
 	mask-image: url("Icons/trash.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #8785a3 !important;
 }
 
 #folderTree li[data-folder-type="archive"] > .container > .icon {
 	mask-image: url("Icons/archive.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #8785a3 !important;
 }
 
 #folderTree li[data-folder-type="outbox"] > .container > .icon {
 	mask-image: url("Icons/outbox.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
 	background-color: #6aadb5 !important;
 }
 
-/* Templates Icon */
 #folderTree li[data-folder-type="templates"] > .container > .icon {
-    content: none !important;
-    mask-image: url("Icons/templates.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: #21a366 !important; /* replace with your preferred colour */
-}
-#folderTree li[data-folder-type="templates"] > .container > .icon[style*="--icon-color"] {
-    background-color: var(--icon-color) !important;
+	mask-image: url("Icons/templates.svg") !important;
+	background-color: #21a366 !important; /* replace with your preferred colour */
 }
 
 /* Generic folder icon */
 #folderTree li:not([data-folder-type]) > .container > .icon {
-    content: none !important;
-    mask-image: url("Icons/folder.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: #ffcc42 !important;
+	mask-image: url("Icons/folder.svg") !important;
+	background-color: #ffcc42 !important;
 }
 
 /* Search (saved search) folder icon */
 #folderTree li[data-folder-type="virtual"] > .container > .icon {
-    content: none !important;
-    mask-image: url("Icons/folder-search.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: #1da0e4 !important;
+	mask-image: url("Icons/folder-search.svg") !important;
+	background-color: #1da0e4 !important;
 }
 
-#folderTree li:not([data-folder-type]) > .container > .icon[style*="--icon-color"] {
-    background-color: var(--icon-color) !important;
+/* A colour picked in the folder properties wins over the theme colours above,
+   for every folder type (tags and accounts have their own colours below) */
+#folderTree li:not([data-tag-key], [data-server-type]) > .container > .icon[style*="--icon-color"] {
+	background-color: var(--icon-color) !important;
 }
 
 /* Tag folder icons — covers ALL tags including custom ones */
 #folderTree li[data-tag-key] > .container > .icon {
-    display: block !important; 
-    width: 16px !important;
-    height: 16px !important;
-    background-color: var(--icon-color) !important; 
-    mask-image: url("Icons/ic_fluent_tag_24_filled.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
+	width: 16px !important;
+	height: 16px !important;
+	background-color: var(--icon-color) !important;
+	mask-image: url("Icons/ic_fluent_tag_24_filled.svg") !important;
 }
 
 /* Override with tag back-color for the 5 built-in labels */
@@ -331,18 +284,12 @@
 #folderTree li[data-tag-key="$label5"] > .container > .icon { background-color: var(--tag-\$label5-backcolor) !important; }
 
 /* Mail Account Icon */
-
 #folderTree li[data-server-type] > .container > .icon {
-    content: none !important;
-    list-style-image: none !important;
-    display: block !important;
-    width: 16px !important;
-    height: 16px !important;
-    mask-image: url("Icons/ic_fluent_mail_all_24_filled.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: #5aa4ef !important;
+	list-style-image: none !important;
+	width: 16px !important;
+	height: 16px !important;
+	mask-image: url("Icons/ic_fluent_mail_all_24_filled.svg") !important;
+	background-color: #5aa4ef !important;
 }
 
 /* Unread count badge */
@@ -500,7 +447,7 @@ tr.card-layout.children span.subject {
 }
 
 /* Remove row highlight behind cards; apply highlight to card itself */
-[is="tree-view-table-body"] tr.selected.current {
+[is="tree-view-table-body"] tr.selected {
 	background-color: transparent !important;
 }
 
@@ -517,7 +464,7 @@ tr.card-layout.children span.subject {
 }
 
 /* Selected table-layout row colour */
-tr.table-layout.selected.current {
+tr.table-layout.selected {
 	color: #45a0ef !important;
 }
 
@@ -995,9 +942,7 @@ global-search-bar {
 	/* Custom maximise icon — dark (Windows only) */
 	@media (-moz-platform: windows) {
 		.titlebar-max {
-			-moz-default-appearance: -moz-window-button-maximize;
 			list-style-image: url("Titlebar_Icons/maximize-dark.png") !important;
-			opacity: 0.9 !important;
 		}
 	}
 
@@ -1019,17 +964,12 @@ global-search-bar {
 		background-color: #272727 !important;
 	}
 
-	.tabmail-tab[selected="true"] {
-		box-shadow: 0 2px 8px -5px #9c9c9c !important;
-	}
-
 	.tab-background[selected="true"] {
 		background-color: #262629b8 !important;
 	}
 
 	.thread-card-subject-container {
 		color: #d1d1d1;
-		font-size: 0.96rem !important;
 	}
 
 	/* Notification button text/icon colour fix */
