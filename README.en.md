@@ -33,15 +33,15 @@ Light and dark following Windows · coloured Fluent icons for folders, buttons a
    - `widget.windows.mica` to `true` and `widget.windows.mica.popups` to `2` (Mica background, Windows 11 only)
 3. Under *Tools › Add-ons and Themes › Themes* enable the **System theme (auto)**, not light, dark or any other theme.
 4. *Help › Troubleshooting Information › Profile Folder › Open Folder*. Create the folder **`chrome`** in it if it does not
-   exist yet, and unzip the contents of the ZIP into it (`userChrome.css`, `custom.css`, `Icons`, `Titlebar_Icons`).
+   exist yet, and unzip the contents of the ZIP into it (`userChrome.css`, `Icons`, `Titlebar_Icons`).
 5. Restart Thunderbird.
 
-**Update:** unzip the new ZIP into the `chrome` folder and replace the files. Back up your `custom.css` first, otherwise
-the ZIP overwrites it with the empty template.
+**Update:** unzip the new ZIP into the `chrome` folder and replace the files. Your `custom.css` stays as it is,
+the ZIP does not contain one.
 
 ## Customise
 
-Your own rules go into `custom.css` in the same folder. The file is loaded *before* the theme, so a rule there only wins
+Your own rules go into a file `custom.css` that you create yourself in the `chrome` folder. The file is loaded *before* the theme, so a rule there only wins
 with `!important` and a more specific selector. Easiest: copy the selector from `userChrome.css` and put `:root ` in front:
 
 ```css
@@ -56,8 +56,6 @@ Folder colours picked in Thunderbird's folder properties apply to every folder a
 - Parts of Thunderbird live in a "Shadow DOM" that `userChrome.css` cannot reach. The mail area and the window frame are
   fully styled, the address book, calendar, tasks and chat only partly.
 - The compose and reply window, other pop-up windows and the settings cannot be styled.
-- Please report bugs with the [issue templates](../../issues/new/choose), including your operating system, Thunderbird
-  version and the related settings (e.g. card view and density).
 
 ## License
 

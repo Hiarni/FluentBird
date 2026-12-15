@@ -12,6 +12,21 @@
 
 </div>
 
+## 1.3.1
+
+- Updates leave your `custom.css` alone: the ZIP no longer contains one, you create `custom.css` yourself for your own rules
+
+<details>
+<summary><picture><img align="absmiddle" src="docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Dark_mode-3B82F6?style=flat-square" alt="Dark mode"></picture> | The info bar text (e.g. “remote content blocked”) was light on a light blue background and hard to read |
+
+</details>
+
 ## 1.3.0
 
 - Ready-made ZIP to unpack into the `chrome` folder with every release, README and changes now in German and English

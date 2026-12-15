@@ -1,6 +1,6 @@
 /* FLUENTBIRD - A FLUENT DESIGN THEME FOR THUNDERBIRD  */
 /*     Created by Danny King - www.dannyking.co.uk     */
-/*                   v1.3.0 RELEASE                    */
+/*                   v1.3.1 RELEASE                    */
 /*        DISTRIBUTED UNDER THE MIT LICENSE            */
 
 /* =====================================================
@@ -660,6 +660,7 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 	width: 98% !important;
 	margin-inline: auto !important;
 	--message-bar-background-color: #e6f2fa !important;
+	--message-bar-text-color: #1f1f1f !important; /* the bar stays light in dark mode too */
 	margin-block-end: 10px !important;
 }
 
@@ -763,7 +764,6 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 	pointer-events: none;
 }
 
-/* Custom masked icons for each header action button */
 /* Custom masked icons for each header action button: shared setup */
 #hdrReplyButton .toolbarbutton-icon,
 #hdrReplyToSenderButton .toolbarbutton-icon,

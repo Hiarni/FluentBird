@@ -33,15 +33,15 @@ Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Ta
    - `widget.windows.mica` auf `true` und `widget.windows.mica.popups` auf `2` (Mica-Hintergrund, nur Windows 11)
 3. Unter *Extras › Add-ons und Themes › Themes* das **System-Theme (automatisch)** aktivieren, kein helles, dunkles oder anderes Theme.
 4. *Hilfe › Informationen zur Fehlerbehebung › Profilordner › Ordner öffnen*. Darin den Ordner **`chrome`** anlegen,
-   falls es ihn noch nicht gibt, und den Inhalt der ZIP hineinentpacken (`userChrome.css`, `custom.css`, `Icons`, `Titlebar_Icons`).
+   falls es ihn noch nicht gibt, und den Inhalt der ZIP hineinentpacken (`userChrome.css`, `Icons`, `Titlebar_Icons`).
 5. Thunderbird neu starten.
 
-**Update:** neue ZIP in den `chrome`-Ordner entpacken und Dateien ersetzen. Deine `custom.css` vorher sichern, sonst
-überschreibt die ZIP sie mit der leeren Vorlage.
+**Update:** neue ZIP in den `chrome`-Ordner entpacken und Dateien ersetzen. Deine `custom.css` bleibt dabei erhalten,
+die ZIP enthält keine.
 
 ## Anpassen
 
-Eigene Regeln gehören in `custom.css` im selben Ordner. Die Datei wird *vor* dem Theme geladen, darum gewinnt eine Regel
+Eigene Regeln gehören in eine Datei `custom.css`, die du selbst im `chrome`-Ordner anlegst. Die Datei wird *vor* dem Theme geladen, darum gewinnt eine Regel
 dort nur mit `!important` und einem genaueren Selektor. Am einfachsten den Selektor aus `userChrome.css` kopieren und
 `:root ` davorsetzen:
 
@@ -57,8 +57,6 @@ Eigene Ordnerfarben aus den Ordner-Eigenschaften von Thunderbird gelten für jed
 - Teile von Thunderbird liegen in einem „Shadow DOM“, an das `userChrome.css` nicht herankommt. Der Mail-Bereich und der
   Fensterrahmen sind voll gestaltet, Adressbuch, Kalender, Aufgaben und Chat nur teilweise.
 - Das Fenster zum Schreiben und Antworten, andere Pop-up-Fenster und die Einstellungen lassen sich nicht gestalten.
-- Fehler bitte über die [Issue-Vorlagen](../../issues/new/choose) melden, mit Betriebssystem, Thunderbird-Version und den
-  passenden Einstellungen (z. B. Karten-Ansicht und Dichte).
 
 ## Lizenz und Rechtliches
 

@@ -12,6 +12,21 @@
 
 </div>
 
+## 1.3.1
+
+- Updates lassen deine `custom.css` in Ruhe: Die ZIP enthält keine mehr, für eigene Regeln legst du `custom.css` selbst an
+
+<details>
+<summary><picture><img align="absmiddle" src="docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Dunkelmodus-3B82F6?style=flat-square" alt="Dunkelmodus"></picture> | Der Text der Infoleiste (z. B. „Externe Inhalte blockiert“) war hell auf hellblauem Grund und kaum lesbar |
+
+</details>
+
 ## 1.3.0
 
 - Fertige ZIP zum Entpacken in den `chrome`-Ordner bei jedem Release, README und Änderungen jetzt auf Deutsch und Englisch

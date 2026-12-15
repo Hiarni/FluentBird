@@ -1,7 +1,8 @@
 name: Release
 
 # A push to main whose userChrome.css header names a version without a tag yet becomes a release:
-# tag v<version>, FluentBird-v<version>.zip (theme files to unpack into the profile's chrome folder),
+# tag v<version>, FluentBird-v<version>.zip (theme files to unpack into the profile's chrome folder; no custom.css,
+# so an update never overwrites the user's own rules),
 # notes from CHANGELOG.md / CHANGELOG.en.md.
 on:
   push:
@@ -48,5 +49,5 @@ jobs:
             section CHANGELOG.en.md
           } | sed "s#src=\"docs/badges/#src=\"https://github.com/$GITHUB_REPOSITORY/raw/main/docs/badges/#" > notes.md
           grep -q '^- ' notes.md || { echo "no changelog entry for $VERSION"; exit 1; }
-          zip -rq "FluentBird-v$VERSION.zip" userChrome.css custom.css Icons Titlebar_Icons LICENSE
+          zip -rq "FluentBird-v$VERSION.zip" userChrome.css Icons Titlebar_Icons LICENSE
           gh release create "$tag" "FluentBird-v$VERSION.zip" --title "FluentBird v$VERSION" --notes-file notes.md --target "$GITHUB_SHA" --latest
