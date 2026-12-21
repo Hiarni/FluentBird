@@ -10,9 +10,14 @@
 
 Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Tabs · Karten-Ansicht mit Ungelesen-Markierung · eigene Anpassungen in `custom.css`
 
-[Download](../../releases/latest) · [Einrichten](#einrichten) · [Anpassen](#anpassen) · [Grenzen](#grenzen) · [Änderungen](CHANGELOG.md)
+![Thunderbird](https://img.shields.io/badge/Thunderbird-128%2B-0a84ff?logo=thunderbird&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-11_Mica-0078d4?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nd2hpdGUnPjxwYXRoIGQ9J00zIDNoMThhMSAxIDAgMCAxIDEgMXYxMmExIDEgMCAwIDEtMSAxaC03djJoM3YySDd2LTJoM3YtMkgzYTEgMSAwIDAgMS0xLTFWNGExIDEgMCAwIDEgMS0xem0xIDJ2MTBoMTZWNXonLz48L3N2Zz4%3D&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-userChrome-663399?logo=css&logoColor=white)
+![Lizenz](https://img.shields.io/badge/Lizenz-MIT-f5a623)
 
-<sub>Thunderbird 128 oder neuer · am schönsten unter Windows 11 (Mica) · reines CSS über <code>userChrome.css</code>, keine Erweiterung</sub>
+[**Herunterladen**](../../releases/latest) · [**Alle Versionen**](../../releases) · [**Änderungen**](CHANGELOG.md)
+
+<sub>Thunderbird 128 oder neuer · am schönsten unter Windows 11 (Mica) · reines CSS über <code>userChrome.css</code>, keine Erweiterung · Deutsch und Englisch</sub>
 
 </div>
 
@@ -25,7 +30,7 @@ Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Ta
 </tr>
 </table>
 
-## Einrichten
+## Schnellstart
 
 1. Aus den [Releases](../../releases/latest) **`FluentBird-v….zip`** laden.
 2. In Thunderbird *Einstellungen › Allgemein › Konfiguration bearbeiten…* (ganz unten) öffnen und setzen:
@@ -36,27 +41,35 @@ Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Ta
    falls es ihn noch nicht gibt, und den Inhalt der ZIP hineinentpacken (`userChrome.css`, `Icons`, `Titlebar_Icons`).
 5. Thunderbird neu starten.
 
-**Update:** neue ZIP in den `chrome`-Ordner entpacken und Dateien ersetzen. Deine `custom.css` bleibt dabei erhalten,
-die ZIP enthält keine.
+> **Update:** neue ZIP in den `chrome`-Ordner entpacken und Dateien ersetzen. Deine `custom.css` bleibt dabei erhalten, die ZIP enthält keine.
+
+## Funktionen
+
+| Bereich | Was es tut |
+|---|---|
+| **Fenster** | Mica-Transparenz unter Windows 11, abgerundeter Inhaltsbereich, Windows-Titelleiste mit rotem Schließen-Knopf |
+| **Ordnerliste** | Fluent-Icons für jeden Ordnertyp, für Konten und Schlagwörter; eigene Ordnerfarben aus den Ordner-Eigenschaften gelten für jeden Ordner |
+| **Nachrichtenliste** | Karten-Ansicht, Ungelesenes mit hellblauem Grund und Akzentstrich, saubere Gruppen-Kopfzeilen („Heute“, „Gestern“) |
+| **Lesebereich** | Farbige Knöpfe für Antworten, Weiterleiten, Archivieren, Spam und Löschen, großer Absender mit Avatar |
+| **Tabs und Seitenleiste** | Fluent-Icons für Mail, Adressbuch, Kalender, Aufgaben, Chat und Einstellungen |
+| **Hell und dunkel** | Folgt dem Windows-Design von selbst |
 
 ## Anpassen
 
-Eigene Regeln gehören in eine Datei `custom.css`, die du selbst im `chrome`-Ordner anlegst. Die Datei wird *vor* dem Theme geladen, darum gewinnt eine Regel
-dort nur mit `!important` und einem genaueren Selektor. Am einfachsten den Selektor aus `userChrome.css` kopieren und
-`:root ` davorsetzen:
+Eigene Regeln gehören in eine Datei `custom.css`, die du selbst im `chrome`-Ordner anlegst. Die Datei wird *vor* dem Theme
+geladen, darum gewinnt eine Regel dort nur mit `!important` und einem genaueren Selektor. Am einfachsten den Selektor aus
+`userChrome.css` kopieren und `:root ` davorsetzen:
 
 ```css
 :root .thread-card-subject-container { color: red !important; }
 ```
 
-Eigene Ordnerfarben aus den Ordner-Eigenschaften von Thunderbird gelten für jeden Ordner und gehen den Theme-Farben vor.
+## Was geht, was nicht
 
-## Grenzen
-
-- Mica gibt es nur unter Windows 11. Auf macOS und Linux sollte das Theme laufen, ist dort aber nicht getestet.
-- Teile von Thunderbird liegen in einem „Shadow DOM“, an das `userChrome.css` nicht herankommt. Der Mail-Bereich und der
-  Fensterrahmen sind voll gestaltet, Adressbuch, Kalender, Aufgaben und Chat nur teilweise.
-- Das Fenster zum Schreiben und Antworten, andere Pop-up-Fenster und die Einstellungen lassen sich nicht gestalten.
+- **Windows 11:** voll mit Mica. Auf macOS und Linux sollte das Theme laufen, ohne Mica und nicht getestet.
+- **Mail-Bereich und Fensterrahmen:** voll gestaltet. Adressbuch, Kalender, Aufgaben und Chat nur teilweise, weil Teile
+  davon in einem „Shadow DOM“ liegen, an das `userChrome.css` nicht herankommt.
+- **Schreib- und Antwortfenster, andere Pop-ups und die Einstellungen:** lassen sich nicht gestalten.
 
 ## Lizenz und Rechtliches
 

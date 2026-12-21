@@ -10,9 +10,14 @@
 
 Light and dark following Windows · coloured Fluent icons for folders, buttons and tabs · card view with unread highlight · your own tweaks in `custom.css`
 
-[Download](../../releases/latest) · [Setup](#setup) · [Customise](#customise) · [Limits](#limits) · [Changes](CHANGELOG.en.md)
+![Thunderbird](https://img.shields.io/badge/Thunderbird-128%2B-0a84ff?logo=thunderbird&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-11_Mica-0078d4?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nd2hpdGUnPjxwYXRoIGQ9J00zIDNoMThhMSAxIDAgMCAxIDEgMXYxMmExIDEgMCAwIDEtMSAxaC03djJoM3YySDd2LTJoM3YtMkgzYTEgMSAwIDAgMS0xLTFWNGExIDEgMCAwIDEgMS0xem0xIDJ2MTBoMTZWNXonLz48L3N2Zz4%3D&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-userChrome-663399?logo=css&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-f5a623)
 
-<sub>Thunderbird 128 or newer · looks best on Windows 11 (Mica) · plain CSS via <code>userChrome.css</code>, no add-on</sub>
+[**Download**](../../releases/latest) · [**All versions**](../../releases) · [**Changelog**](CHANGELOG.en.md)
+
+<sub>Thunderbird 128 or newer · looks best on Windows 11 (Mica) · plain CSS via <code>userChrome.css</code>, no add-on · English and German</sub>
 
 </div>
 
@@ -25,7 +30,7 @@ Light and dark following Windows · coloured Fluent icons for folders, buttons a
 </tr>
 </table>
 
-## Setup
+## Quick start
 
 1. Download **`FluentBird-v….zip`** from the [releases](../../releases/latest).
 2. In Thunderbird open *Settings › General › Config Editor…* (at the very bottom) and set:
@@ -36,26 +41,35 @@ Light and dark following Windows · coloured Fluent icons for folders, buttons a
    exist yet, and unzip the contents of the ZIP into it (`userChrome.css`, `Icons`, `Titlebar_Icons`).
 5. Restart Thunderbird.
 
-**Update:** unzip the new ZIP into the `chrome` folder and replace the files. Your `custom.css` stays as it is,
-the ZIP does not contain one.
+> **Update:** unzip the new ZIP into the `chrome` folder and replace the files. Your `custom.css` stays as it is, the ZIP does not contain one.
+
+## Features
+
+| Area | What it does |
+|---|---|
+| **Window** | Mica transparency on Windows 11, rounded content area, Windows title bar with a red close button |
+| **Folder list** | Fluent icons for every folder type, for accounts and tags; folder colours picked in the folder properties apply to every folder |
+| **Message list** | Card view, unread mail with a light blue background and an accent bar, clean group headers ("Today", "Yesterday") |
+| **Reading pane** | Coloured buttons for reply, forward, archive, junk and delete, large sender with avatar |
+| **Tabs and sidebar** | Fluent icons for mail, address book, calendar, tasks, chat and settings |
+| **Light and dark** | Follows the Windows theme by itself |
 
 ## Customise
 
-Your own rules go into a file `custom.css` that you create yourself in the `chrome` folder. The file is loaded *before* the theme, so a rule there only wins
-with `!important` and a more specific selector. Easiest: copy the selector from `userChrome.css` and put `:root ` in front:
+Your own rules go into a file `custom.css` that you create yourself in the `chrome` folder. The file is loaded *before* the
+theme, so a rule there only wins with `!important` and a more specific selector. Easiest: copy the selector from
+`userChrome.css` and put `:root ` in front:
 
 ```css
 :root .thread-card-subject-container { color: red !important; }
 ```
 
-Folder colours picked in Thunderbird's folder properties apply to every folder and take priority over the theme colours.
+## What works, what does not
 
-## Limits
-
-- Mica only exists on Windows 11. The theme should work on macOS and Linux, but is untested there.
-- Parts of Thunderbird live in a "Shadow DOM" that `userChrome.css` cannot reach. The mail area and the window frame are
-  fully styled, the address book, calendar, tasks and chat only partly.
-- The compose and reply window, other pop-up windows and the settings cannot be styled.
+- **Windows 11:** fully, with Mica. The theme should work on macOS and Linux, without Mica and untested.
+- **Mail area and window frame:** fully styled. Address book, calendar, tasks and chat only partly, because parts of them
+  live in a "Shadow DOM" that `userChrome.css` cannot reach.
+- **Compose and reply window, other pop-ups and the settings:** cannot be styled.
 
 ## License
 
