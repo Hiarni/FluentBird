@@ -22,7 +22,7 @@
 - Updates lassen deine `custom.css` in Ruhe: Die ZIP enthält keine mehr, für eigene Regeln legst du `custom.css` selbst an
 
 <details>
-<summary><picture><img align="absmiddle" src="docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/FluentBird@main/docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
 
 <br>
 
@@ -40,7 +40,7 @@
 - Schlanker: rund 190 Zeilen CSS weniger bei gleichem Aussehen
 
 <details>
-<summary><picture><img align="absmiddle" src="docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/FluentBird@main/docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
 
 <br>
 
@@ -60,7 +60,7 @@
 - Ungelesene Mails haben links einen neuen farbigen Akzentstrich
 
 <details>
-<summary><picture><img align="absmiddle" src="docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/FluentBird@main/docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
 
 <br>
 

@@ -22,7 +22,7 @@
 - Updates leave your `custom.css` alone: the ZIP no longer contains one, you create `custom.css` yourself for your own rules
 
 <details>
-<summary><picture><img align="absmiddle" src="docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/FluentBird@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
 
 <br>
 
@@ -40,7 +40,7 @@
 - Leaner: about 190 fewer lines of CSS with the same look
 
 <details>
-<summary><picture><img align="absmiddle" src="docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/FluentBird@main/docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
 
 <br>
 
@@ -60,7 +60,7 @@
 - Unread mails have a new coloured accent bar on the left
 
 <details>
-<summary><picture><img align="absmiddle" src="docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/FluentBird@main/docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
 
 <br>
 

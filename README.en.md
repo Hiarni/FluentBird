@@ -10,6 +10,7 @@
 
 Light and dark following Windows · coloured Fluent icons for folders, buttons and tabs · card view with unread highlight · your own tweaks in `custom.css`
 
+![Version](https://img.shields.io/github/v/release/Hiarni/FluentBird?label=Version&color=5b6cff)
 ![Thunderbird](https://img.shields.io/badge/Thunderbird-128%2B-0a84ff?logo=thunderbird&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-11_Mica-0078d4?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nd2hpdGUnPjxwYXRoIGQ9J00zIDNoMThhMSAxIDAgMCAxIDEgMXYxMmExIDEgMCAwIDEtMSAxaC03djJoM3YySDd2LTJoM3YtMkgzYTEgMSAwIDAgMS0xLTFWNGExIDEgMCAwIDEgMS0xem0xIDJ2MTBoMTZWNXonLz48L3N2Zz4%3D&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-userChrome-663399?logo=css&logoColor=white)

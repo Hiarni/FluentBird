@@ -47,7 +47,7 @@ jobs:
             echo
             echo "## <img src=\"$flag/1f1ec-1f1e7.svg\" width=\"18\" alt=\"GB\"> English"
             section CHANGELOG.en.md
-          } | sed "s#src=\"docs/badges/#src=\"https://github.com/$GITHUB_REPOSITORY/raw/main/docs/badges/#" > notes.md
+          } > notes.md
           grep -q '^- ' notes.md || { echo "no changelog entry for $VERSION"; exit 1; }
           zip -rq "FluentBird-v$VERSION.zip" userChrome.css Icons Titlebar_Icons LICENSE
           gh release create "$tag" "FluentBird-v$VERSION.zip" --title "FluentBird v$VERSION" --notes-file notes.md --target "$GITHUB_SHA" --latest
