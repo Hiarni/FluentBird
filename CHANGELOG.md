@@ -12,6 +12,11 @@
 
 </div>
 
+## 1.3.2
+
+- Ungelesene Mails sind in der Karten-Ansicht jetzt auch in Thunderbird 162 farbig hinterlegt: hellblau im hellen, dunkelblau im dunklen Design. Bisher überschrieb Thunderbird die Farbe
+- README vollständig: alle Funktionen mit Bildern, Menünamen wie in Thunderbird 162 und ein Tipp, wie du ohne den Menü-Knopf ☰ ans Menü kommst
+
 ## 1.3.1
 
 - Updates lassen deine `custom.css` in Ruhe: Die ZIP enthält keine mehr, für eigene Regeln legst du `custom.css` selbst an

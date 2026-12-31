@@ -26,7 +26,7 @@ Light and dark following Windows · coloured Fluent icons for folders, buttons a
 <table>
 <tr>
 <td width="50%" align="center"><img src="docs/screenshots/en/dunkel.png" alt="FluentBird in the dark theme"><br><b>Dark</b><br><sub>follows the Windows theme by itself</sub></td>
-<td width="50%" align="center"><img src="docs/screenshots/en/ordner.png" alt="Folder list and cards"><br><b>Folders and cards</b><br><sub>Fluent icons for every folder type, unread mail with an accent bar</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/en/ordner.png" alt="Folder list and cards"><br><b>Folders and cards</b><br><sub>Fluent icons for every folder type, unread mail with a coloured background and an accent bar</sub></td>
 </tr>
 <tr>
 <td width="50%" align="center"><img src="docs/screenshots/en/gruppen.png" alt="Inbox grouped by date"><br><b>Groups and your own folder colours</b><br><sub>slim headings, Projects and Invoices in colours of your choice</sub></td>
@@ -59,7 +59,7 @@ Light and dark following Windows · coloured Fluent icons for folders, buttons a
 | **Tidied up** | Hides the menu button ☰, the hint texts in the search fields and the reply counter on conversations |
 | **Folder list** | Fluent icons for every folder type, for accounts and tags |
 | **Your own folder colours** | Colours from the folder properties apply to every folder, including trash, spam, archive, outbox and saved searches |
-| **Card view** | Unread mail with a coloured accent bar on the left and a bold sender; the bar disappears once the mail is read |
+| **Card view** | Unread mail on a light blue background (dark blue in the dark theme), with a coloured accent bar on the left and a bold sender; colour and bar disappear once the mail is read |
 | **Table view** | Selected mails in blue text instead of a coloured row |
 | **Groups** | "Grouped by Sort" with slim single-line headings ("Today", "Yesterday") |
 | **Reading pane** | Coloured icons for reply, forward, archive, spam and delete, large sender with avatar |

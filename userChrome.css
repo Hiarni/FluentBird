@@ -1,6 +1,6 @@
 /* FLUENTBIRD - A FLUENT DESIGN THEME FOR THUNDERBIRD  */
 /*     Created by Danny King - www.dannyking.co.uk     */
-/*                   v1.3.1 RELEASE                    */
+/*                   v1.3.2 RELEASE                    */
 /*        DISTRIBUTED UNDER THE MIT LICENSE            */
 
 /* =====================================================
@@ -406,11 +406,14 @@ tr.card-layout[style*="height: 50px"] .sender {
 }
 
 /* Tint. This sets the variable Thunderbird paints cards with (rather than
-   background-color directly), and is kept at LOW specificity on purpose
-   (:where() adds none) so Thunderbird's hover / selected / focus states, and
-   the selected colours further down this file, still take over. */
-.card-layout[data-properties~="unread"]:where(:not([data-properties~="dummy"], [data-properties~="junk"])) {
-	--tree-card-background: var(--fb-unread-bg);
+   background-color directly). Thunderbird sets the same variable for unread
+   cards, so !important is needed; the states listed in :not() keep
+   Thunderbird's hover / selected / focus colours and the selected colours
+   further down this file. High-contrast themes keep their own colours. */
+@media not (prefers-contrast) {
+	.card-layout[data-properties~="unread"]:where(:not([data-properties~="dummy"], [data-properties~="junk"], .current, .selected, :hover, :focus, :focus-within)) {
+		--tree-card-background: var(--fb-unread-bg) !important;
+	}
 }
 
 /* Left accent bar. An inset shadow rather than a border: no layout shift (read

@@ -26,7 +26,7 @@ Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Ta
 <table>
 <tr>
 <td width="50%" align="center"><img src="docs/screenshots/dunkel.png" alt="FluentBird im dunklen Design"><br><b>Dunkel</b><br><sub>folgt dem Windows-Design von selbst</sub></td>
-<td width="50%" align="center"><img src="docs/screenshots/ordner.png" alt="Ordnerliste und Karten"><br><b>Ordner und Karten</b><br><sub>Fluent-Icons für jeden Ordnertyp, Ungelesenes mit Akzentstrich</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/ordner.png" alt="Ordnerliste und Karten"><br><b>Ordner und Karten</b><br><sub>Fluent-Icons für jeden Ordnertyp, Ungelesenes farbig hinterlegt mit Akzentstrich</sub></td>
 </tr>
 <tr>
 <td width="50%" align="center"><img src="docs/screenshots/gruppen.png" alt="Nach Datum gruppierter Posteingang"><br><b>Gruppen und eigene Ordnerfarben</b><br><sub>schlanke Überschriften, Projekte und Rechnungen in selbst gewählter Farbe</sub></td>
@@ -59,7 +59,7 @@ Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Ta
 | **Aufgeräumt** | Blendet den Menü-Knopf ☰, die Hinweistexte in den Suchfeldern und den Antworten-Zähler an Unterhaltungen aus |
 | **Ordnerliste** | Fluent-Icons für jeden Ordnertyp, für Konten und Schlagwörter |
 | **Eigene Ordnerfarben** | Farben aus den Ordner-Eigenschaften gelten für jeden Ordner, auch Papierkorb, Spam, Archiv, Postausgang und gespeicherte Suchen |
-| **Karten-Ansicht** | Ungelesenes mit farbigem Akzentstrich links und fettem Absender; der Strich verschwindet, sobald die Mail gelesen ist |
+| **Karten-Ansicht** | Ungelesenes hellblau hinterlegt (im dunklen Design dunkelblau), mit farbigem Akzentstrich links und fettem Absender; Farbe und Strich verschwinden, sobald die Mail gelesen ist |
 | **Tabellen-Ansicht** | Ausgewählte Mails in blauer Schrift statt mit farbiger Zeile |
 | **Gruppen** | „Gruppiert nach Sortierung“ mit schlanken, einzeiligen Überschriften („Heute“, „Gestern“) |
 | **Lesebereich** | Farbige Icons für Antworten, Weiterleiten, Archivieren, Spam und Löschen, großer Absender mit Avatar |

@@ -12,6 +12,11 @@
 
 </div>
 
+## 1.3.2
+
+- Unread mail in card view now has its coloured background in Thunderbird 162 too: light blue in the light theme, dark blue in the dark theme. Until now Thunderbird overrode the colour
+- README complete: all features with pictures, menu names as in Thunderbird 162 and a tip on reaching the menu without the menu button ☰
+
 ## 1.3.1
 
 - Updates leave your `custom.css` alone: the ZIP no longer contains one, you create `custom.css` yourself for your own rules
