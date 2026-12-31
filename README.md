@@ -17,7 +17,7 @@ Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Ta
 
 [**Herunterladen**](../../releases/latest) · [**Alle Versionen**](../../releases) · [**Änderungen**](CHANGELOG.md)
 
-<sub>Thunderbird 128 oder neuer · am schönsten unter Windows 11 (Mica) · reines CSS über <code>userChrome.css</code>, keine Erweiterung · Deutsch und Englisch</sub>
+<sub>Thunderbird 128 oder neuer · am schönsten unter Windows 11 (Mica) · reines CSS über <code>userChrome.css</code>, keine Erweiterung</sub>
 
 </div>
 
@@ -28,15 +28,23 @@ Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Ta
 <td width="50%" align="center"><img src="docs/screenshots/dunkel.png" alt="FluentBird im dunklen Design"><br><b>Dunkel</b><br><sub>folgt dem Windows-Design von selbst</sub></td>
 <td width="50%" align="center"><img src="docs/screenshots/ordner.png" alt="Ordnerliste und Karten"><br><b>Ordner und Karten</b><br><sub>Fluent-Icons für jeden Ordnertyp, Ungelesenes mit Akzentstrich</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/gruppen.png" alt="Nach Datum gruppierter Posteingang"><br><b>Gruppen und eigene Ordnerfarben</b><br><sub>schlanke Überschriften, Projekte und Rechnungen in selbst gewählter Farbe</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/infoleiste.png" alt="Hinweisleiste zu blockierten externen Inhalten im dunklen Design"><br><b>Hinweisleiste</b><br><sub>ruhiges Hellblau, auch im dunklen Design gut lesbar</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/tabelle.png" alt="Tabellen-Ansicht mit ausgewählter Mail in blauer Schrift"><br><b>Tabellen-Ansicht</b><br><sub>die ausgewählte Mail in blauer Schrift</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/adressbuch.png" alt="Adressbuch mit Fluent-Icons und zwei Tabs"><br><b>Adressbuch und Tabs</b><br><sub>Fluent-Icons für Adressbücher, Seitenleiste und Tabs</sub></td>
+</tr>
 </table>
 
 ## Schnellstart
 
 1. Aus den [Releases](../../releases/latest) **`FluentBird-v….zip`** laden.
-2. In Thunderbird *Einstellungen › Allgemein › Konfiguration bearbeiten…* (ganz unten) öffnen und setzen:
+2. In Thunderbird *Einstellungen › Allgemein › Erweiterte Einstellungen* (ganz unten, in älteren Versionen *Konfiguration bearbeiten…*) öffnen und setzen:
    - `toolkit.legacyUserProfileCustomizations.stylesheets` auf `true` (ohne das liest Thunderbird das Theme nicht)
    - `widget.windows.mica` auf `true` und `widget.windows.mica.popups` auf `2` (Mica-Hintergrund, nur Windows 11)
-3. Unter *Extras › Add-ons und Themes › Themes* das **System-Theme (automatisch)** aktivieren, kein helles, dunkles oder anderes Theme.
+3. Mit der `Alt`-Taste die Menüleiste einblenden und unter *Extras › Add-ons und Themes › Themes* das **System-Theme – automatisch** aktivieren, kein helles, dunkles oder anderes Theme.
 4. *Hilfe › Informationen zur Fehlerbehebung › Profilordner › Ordner öffnen*. Darin den Ordner **`chrome`** anlegen,
    falls es ihn noch nicht gibt, und den Inhalt der ZIP hineinentpacken (`userChrome.css`, `Icons`, `Titlebar_Icons`).
 5. Thunderbird neu starten.
@@ -47,12 +55,20 @@ Hell und dunkel nach Windows · farbige Fluent-Icons für Ordner, Knöpfe und Ta
 
 | Bereich | Was es tut |
 |---|---|
-| **Fenster** | Mica-Transparenz unter Windows 11, abgerundeter Inhaltsbereich, Windows-Titelleiste mit rotem Schließen-Knopf |
-| **Ordnerliste** | Fluent-Icons für jeden Ordnertyp, für Konten und Schlagwörter; eigene Ordnerfarben aus den Ordner-Eigenschaften gelten für jeden Ordner |
-| **Nachrichtenliste** | Karten-Ansicht, Ungelesenes mit hellblauem Grund und Akzentstrich, saubere Gruppen-Kopfzeilen („Heute“, „Gestern“) |
-| **Lesebereich** | Farbige Knöpfe für Antworten, Weiterleiten, Archivieren, Spam und Löschen, großer Absender mit Avatar |
+| **Fenster** | Mica-Transparenz unter Windows 11, abgerundeter Inhaltsbereich, Titelleisten-Knöpfe wie in Windows (Schließen wird beim Zeigen rot) |
+| **Aufgeräumt** | Blendet den Menü-Knopf ☰, die Hinweistexte in den Suchfeldern und den Antworten-Zähler an Unterhaltungen aus |
+| **Ordnerliste** | Fluent-Icons für jeden Ordnertyp, für Konten und Schlagwörter |
+| **Eigene Ordnerfarben** | Farben aus den Ordner-Eigenschaften gelten für jeden Ordner, auch Papierkorb, Spam, Archiv, Postausgang und gespeicherte Suchen |
+| **Karten-Ansicht** | Ungelesenes mit farbigem Akzentstrich links und fettem Absender; der Strich verschwindet, sobald die Mail gelesen ist |
+| **Tabellen-Ansicht** | Ausgewählte Mails in blauer Schrift statt mit farbiger Zeile |
+| **Gruppen** | „Gruppiert nach Sortierung“ mit schlanken, einzeiligen Überschriften („Heute“, „Gestern“) |
+| **Lesebereich** | Farbige Icons für Antworten, Weiterleiten, Archivieren, Spam und Löschen, großer Absender mit Avatar |
+| **Hinweisleiste** | Hinweise wie „externe Inhalte blockiert“ in ruhigem Hellblau, auch im dunklen Design gut lesbar |
+| **Adressbuch** | Fluent-Icons für Adressbücher und das Anlegen von Listen |
 | **Tabs und Seitenleiste** | Fluent-Icons für Mail, Adressbuch, Kalender, Aufgaben, Chat und Einstellungen |
 | **Hell und dunkel** | Folgt dem Windows-Design von selbst |
+
+> **Menü-Knopf ☰ weg?** Das gehört zum Theme. Die `Alt`-Taste blendet die Menüleiste ein, dort ist alles zu finden.
 
 ## Anpassen
 
@@ -69,7 +85,7 @@ geladen, darum gewinnt eine Regel dort nur mit `!important` und einem genaueren 
 - **Windows 11:** voll mit Mica. Auf macOS und Linux sollte das Theme laufen, ohne Mica und nicht getestet.
 - **Mail-Bereich und Fensterrahmen:** voll gestaltet. Adressbuch, Kalender, Aufgaben und Chat nur teilweise, weil Teile
   davon in einem „Shadow DOM“ liegen, an das `userChrome.css` nicht herankommt.
-- **Schreib- und Antwortfenster, andere Pop-ups und die Einstellungen:** lassen sich nicht gestalten.
+- **Schreib- und Antwortfenster, andere Pop-ups und die Einstellungen:** gestaltet das Theme nicht.
 
 ## Lizenz und Rechtliches
 

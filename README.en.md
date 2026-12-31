@@ -17,7 +17,7 @@ Light and dark following Windows · coloured Fluent icons for folders, buttons a
 
 [**Download**](../../releases/latest) · [**All versions**](../../releases) · [**Changelog**](CHANGELOG.en.md)
 
-<sub>Thunderbird 128 or newer · looks best on Windows 11 (Mica) · plain CSS via <code>userChrome.css</code>, no add-on · English and German</sub>
+<sub>Thunderbird 128 or newer · looks best on Windows 11 (Mica) · plain CSS via <code>userChrome.css</code>, no add-on</sub>
 
 </div>
 
@@ -28,15 +28,23 @@ Light and dark following Windows · coloured Fluent icons for folders, buttons a
 <td width="50%" align="center"><img src="docs/screenshots/en/dunkel.png" alt="FluentBird in the dark theme"><br><b>Dark</b><br><sub>follows the Windows theme by itself</sub></td>
 <td width="50%" align="center"><img src="docs/screenshots/en/ordner.png" alt="Folder list and cards"><br><b>Folders and cards</b><br><sub>Fluent icons for every folder type, unread mail with an accent bar</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/en/gruppen.png" alt="Inbox grouped by date"><br><b>Groups and your own folder colours</b><br><sub>slim headings, Projects and Invoices in colours of your choice</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/en/infoleiste.png" alt="Notification bar about blocked remote content in the dark theme"><br><b>Notification bar</b><br><sub>calm light blue, easy to read in the dark theme too</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/en/tabelle.png" alt="Table view with the selected mail in blue text"><br><b>Table view</b><br><sub>the selected mail in blue text</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/en/adressbuch.png" alt="Address book with Fluent icons and two tabs"><br><b>Address book and tabs</b><br><sub>Fluent icons for address books, sidebar and tabs</sub></td>
+</tr>
 </table>
 
 ## Quick start
 
 1. Download **`FluentBird-v….zip`** from the [releases](../../releases/latest).
-2. In Thunderbird open *Settings › General › Config Editor…* (at the very bottom) and set:
+2. In Thunderbird open *Settings › General › Advanced settings* (at the very bottom, *Config Editor…* in older versions) and set:
    - `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` (without it Thunderbird does not read the theme)
    - `widget.windows.mica` to `true` and `widget.windows.mica.popups` to `2` (Mica background, Windows 11 only)
-3. Under *Tools › Add-ons and Themes › Themes* enable the **System theme (auto)**, not light, dark or any other theme.
+3. Press `Alt` to show the menu bar, then under *Tools › Add-ons and Themes › Themes* enable the **System theme — auto**, not light, dark or any other theme.
 4. *Help › Troubleshooting Information › Profile Folder › Open Folder*. Create the folder **`chrome`** in it if it does not
    exist yet, and unzip the contents of the ZIP into it (`userChrome.css`, `Icons`, `Titlebar_Icons`).
 5. Restart Thunderbird.
@@ -47,12 +55,20 @@ Light and dark following Windows · coloured Fluent icons for folders, buttons a
 
 | Area | What it does |
 |---|---|
-| **Window** | Mica transparency on Windows 11, rounded content area, Windows title bar with a red close button |
-| **Folder list** | Fluent icons for every folder type, for accounts and tags; folder colours picked in the folder properties apply to every folder |
-| **Message list** | Card view, unread mail with a light blue background and an accent bar, clean group headers ("Today", "Yesterday") |
-| **Reading pane** | Coloured buttons for reply, forward, archive, junk and delete, large sender with avatar |
+| **Window** | Mica transparency on Windows 11, rounded content area, title bar buttons like in Windows (close turns red when you point at it) |
+| **Tidied up** | Hides the menu button ☰, the hint texts in the search fields and the reply counter on conversations |
+| **Folder list** | Fluent icons for every folder type, for accounts and tags |
+| **Your own folder colours** | Colours from the folder properties apply to every folder, including trash, spam, archive, outbox and saved searches |
+| **Card view** | Unread mail with a coloured accent bar on the left and a bold sender; the bar disappears once the mail is read |
+| **Table view** | Selected mails in blue text instead of a coloured row |
+| **Groups** | "Grouped by Sort" with slim single-line headings ("Today", "Yesterday") |
+| **Reading pane** | Coloured icons for reply, forward, archive, spam and delete, large sender with avatar |
+| **Notification bar** | Notices such as "remote content blocked" in a calm light blue, easy to read in the dark theme too |
+| **Address book** | Fluent icons for address books and for creating lists |
 | **Tabs and sidebar** | Fluent icons for mail, address book, calendar, tasks, chat and settings |
 | **Light and dark** | Follows the Windows theme by itself |
+
+> **Menu button ☰ gone?** That is part of the theme. The `Alt` key shows the menu bar, which has everything.
 
 ## Customise
 
@@ -69,7 +85,7 @@ theme, so a rule there only wins with `!important` and a more specific selector.
 - **Windows 11:** fully, with Mica. The theme should work on macOS and Linux, without Mica and untested.
 - **Mail area and window frame:** fully styled. Address book, calendar, tasks and chat only partly, because parts of them
   live in a "Shadow DOM" that `userChrome.css` cannot reach.
-- **Compose and reply window, other pop-ups and the settings:** cannot be styled.
+- **Compose and reply window, other pop-ups and the settings:** not styled by the theme.
 
 ## License
 
